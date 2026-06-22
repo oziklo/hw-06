@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Дорошук Артем, варіант №4</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+      }
+
+      header {
+        padding: 12px 16px;
+        background-color: #ffffff;
+      }
+
+      main {
+        padding: 32px;
+      }
+
+      h1 {
+        width: 920px;
+        margin: 0 auto 24px;
+        font-size: 28px;
+      }
+
+      table {
+        border-collapse: collapse;
+      }
+
+      .layout-table {
+        width: 920px;
+        height: 430px;
+        margin: 0 auto;
+        table-layout: fixed;
+        background-color: #ffffff;
+      }
+
+      .layout-table td {
+        border: 2px solid #000000;
+        padding: 0;
+        overflow: hidden;
+        vertical-align: middle;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .search-cell {
+        background-color: #c6f3ff;
+        padding: 10px !important;
+      }
+
+      .search-form {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .search-form input {
+        width: 270px;
+        height: 42px;
+        padding: 0 10px;
+        font-size: 22px;
+      }
+
+      .search-form button {
+        height: 42px;
+        padding: 0 18px;
+        font-size: 22px;
+      }
+
+      .link-cell {
+        padding: 6px 8px !important;
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .list-cell {
+        padding: 10px 18px !important;
+        font-size: 23px;
+      }
+
+      .custom-list {
+        margin: 0;
+        padding-left: 28px;
+      }
+
+      .disc-item {
+        list-style-type: disc;
+      }
+
+      .circle-item {
+        list-style-type: circle;
+      }
+
+      .square-item {
+        list-style-type: square;
+      }
+
+      .text-cell {
+        font-size: 25px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .blue-cell {
+        background-color: #3a86ff;
+      }
+
+      .pink-cell {
+        background-color: #ffb6c1;
+      }
+
+      .red-cell {
+        background-color: #e63946;
+      }
+
+      .yellow-cell {
+        background-color: #ffd60a;
+      }
+
+      .background-cell {
+        background-image: url("./images/background.png");
+        background-size: cover;
+        background-position: center;
+        font-size: 26px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .pictures-area {
+        padding: 0 10px 10px !important;
+        vertical-align: top !important;
+      }
+
+      .inner-pictures-table {
+        width: 100%;
+        height: 190px;
+        table-layout: fixed;
+        border-collapse: collapse;
+        background-color: #ffffff;
+      }
+
+      .inner-pictures-table td {
+        border: 1px solid #000000;
+        padding: 4px;
+        text-align: center;
+        vertical-align: middle;
+      }
+
+      .picture-box {
+        width: 100%;
+        height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .picture-box img {
+        max-width: 112px;
+        max-height: 70px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .student-cell {
+        white-space: nowrap;
+        text-align: center;
+      }
+
+      .student-main {
+        font-size: 26px;
+        font-weight: 700;
+      }
+
+      .student-word {
+        font-size: 15px;
+        font-weight: 700;
+        vertical-align: super;
+      }
+
+      .student-university {
+        font-size: 13px;
+        font-weight: 700;
+        vertical-align: sub;
+      }
+
+      .copyright-cell {
+        font-size: 26px;
+        text-align: center;
+      }
+
+      .numbered-list-cell {
+        padding: 12px !important;
+        font-size: 24px;
+        vertical-align: middle !important;
+      }
+
+      .numbered-list-cell ol {
+        margin: 0;
+        padding-left: 34px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../index.html">Повернутися на головну</a>
+    </header>
+
+    <main>
+      <h1>Варіант № 4</h1>
+
+      <table class="layout-table">
+        <colgroup>
+          <col style="width: 135px" />
+          <col style="width: 135px" />
+          <col style="width: 135px" />
+          <col style="width: 185px" />
+          <col style="width: 120px" />
+          <col style="width: 210px" />
+        </colgroup>
+
+        <tr style="height: 72px">
+          <td class="search-cell" colspan="3">
+            <form class="search-form" action="#" method="get">
+              <label class="visually-hidden" for="site-search">
+                Пошук по сайту
+              </label>
+              <input
+                type="search"
+                id="site-search"
+                name="site_search"
+                placeholder="Пошук по сайту"
+              />
+              <button type="submit">Знайти</button>
+            </form>
+          </td>
+          <td class="list-cell" rowspan="2">
+            <ul class="custom-list">
+              <li class="disc-item">Реклама</li>
+              <li class="circle-item">Медіа</li>
+              <li class="square-item"><em>Бізнес</em></li>
+            </ul>
+          </td>
+          <td class="text-cell blue-cell">Синій</td>
+          <td></td>
+        </tr>
+
+        <tr style="height: 34px">
+          <td class="link-cell">
+            <a
+              href="https://www.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Гіперпосилання 1</a
+            >
+          </td>
+          <td class="link-cell">
+            <a
+              href="https://www.wikipedia.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Гіперпосилання 2</a
+            >
+          </td>
+          <td class="link-cell">
+            <a
+              href="https://www.w3.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Гіперпосилання 3</a
+            >
+          </td>
+          <td class="text-cell pink-cell" colspan="2">Рожевий</td>
+        </tr>
+
+        <tr style="height: 78px">
+          <td class="text-cell red-cell">Червоний</td>
+          <td colspan="2"></td>
+          <td class="background-cell" rowspan="4">Фоновий<br />рисунок</td>
+          <td class="text-cell yellow-cell">Жовтий</td>
+          <td></td>
+        </tr>
+
+        <tr style="height: 82px">
+          <td class="pictures-area" colspan="3" rowspan="3">
+            <table class="inner-pictures-table">
+              <tr>
+                <td>
+                  <div class="picture-box">
+                    <img
+                      src="./images/picture-1.png"
+                      alt="Рисунок 1: реклама"
+                      width="112"
+                    />
+                  </div>
+                </td>
+                <td>
+                  <div class="picture-box">
+                    <img
+                      src="./images/picture-2.png"
+                      alt="Рисунок 2: медіа"
+                      width="112"
+                    />
+                  </div>
+                </td>
+                <td>
+                  <div class="picture-box">
+                    <img
+                      src="./images/picture-3.png"
+                      alt="Рисунок 3: бізнес"
+                      width="112"
+                    />
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="picture-box">
+                    <img
+                      src="./images/picture-1.png"
+                      alt="Повторний рисунок 1: реклама"
+                      width="112"
+                    />
+                  </div>
+                </td>
+                <td class="student-cell">
+                  <span class="student-main">Я</span
+                  ><span class="student-word">студент</span
+                  ><span class="student-university">ХНЕУ</span>
+                </td>
+                <td>
+                  <div class="picture-box">
+                    <img
+                      src="./images/picture-1.png"
+                      alt="Повторний рисунок 1: реклама"
+                      width="112"
+                    />
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </td>
+          <td></td>
+          <td class="numbered-list-cell" rowspan="3">
+            <ol start="21">
+              <li><strong>Реклама</strong></li>
+              <li>Медіа</li>
+              <li>
+                <strong><em>Бізнес</em></strong>
+              </li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr style="height: 82px">
+          <td class="copyright-cell">&copy; 2024</td>
+        </tr>
+
+        <tr style="height: 82px">
+          <td></td>
+        </tr>
+      </table>
+    </main>
+  </body>
+</html>
