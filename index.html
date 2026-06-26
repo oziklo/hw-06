@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -11,8 +11,14 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./css/modern-normalize.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
     <link rel="stylesheet" href="./css/styles.css" />
     <script src="./js/mobile-menu.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="./js/script.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -229,12 +235,26 @@
         <div class="container about-container">
           <div class="about-content">
             <h2>About Us</h2>
-            <p>
+            <p id="about-text" class="expandable-text">
               The model offers a framework for discussing problems related to
               the user's experience, as well as possible ways and means of
               solving them. Application development begins at the top level and
-              moves down.
+              moves down. Britlex combines speaking, writing, reading and
+              listening practice in one learning plan. Students can work with
+              teachers online, choose personal lessons and receive additional
+              resources after every class. The extended description is hidden at
+              first, and JavaScript opens it when the user needs more details.
             </p>
+
+            <button
+              class="button button-small expand-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="about-text"
+              data-expand-toggle
+            >
+              Show more
+            </button>
 
             <ul class="stats-list">
               <li>
@@ -264,76 +284,85 @@
         <div class="container">
           <h2>Pricing</h2>
 
-          <ul class="pricing-list">
-            <li>
-              <article class="card price-card">
-                <img
-                  src="./images/online.png"
-                  srcset="
-                    ./images/online.png    1x,
-                    ./images/online@2x.png 2x
-                  "
-                  alt="Online test for language learning"
-                  width="311"
-                />
-                <h3>Self-study online course</h3>
-                <p>
-                  Start learning English online in live classes with qualified
-                  EC teachers and students from all over the world.
-                </p>
-                <p class="price">
-                  <strong>£5.99</strong>
-                  <span>per month</span>
-                </p>
-              </article>
-            </li>
+          <div class="swiper pricing-swiper">
+            <ul class="swiper-wrapper pricing-list">
+              <li class="swiper-slide">
+                <article class="card price-card">
+                  <img
+                    src="./images/online.png"
+                    srcset="./images/online.png 1x, ./images/online@2x.png 2x"
+                    alt="Online test for language learning"
+                    width="311"
+                  />
+                  <h3>Self-study online course</h3>
+                  <p>
+                    Start learning English online in live classes with qualified
+                    EC teachers and students from all over the world.
+                  </p>
+                  <p class="price">
+                    <strong>£5.99</strong>
+                    <span>per month</span>
+                  </p>
+                  <button class="button button-small" type="button" data-modal-open>
+                    Course details
+                  </button>
+                </article>
+              </li>
 
-            <li>
-              <article class="card price-card">
-                <img
-                  src="./images/lesson.png"
-                  srcset="
-                    ./images/lesson.png    1x,
-                    ./images/lesson@2x.png 2x
-                  "
-                  alt="Teacher giving a personal online lesson"
-                  width="391"
-                />
-                <h3>Live online classes</h3>
-                <p>
-                  Interactive group classes with expert teachers. Free 7-day
-                  trial.
-                </p>
-                <p class="price">
-                  <strong>£12.99</strong>
-                  <span>per month</span>
-                </p>
-              </article>
-            </li>
+              <li class="swiper-slide">
+                <article class="card price-card">
+                  <img
+                    src="./images/lesson.png"
+                    srcset="./images/lesson.png 1x, ./images/lesson@2x.png 2x"
+                    alt="Teacher giving a personal online lesson"
+                    width="391"
+                  />
+                  <h3>Live online classes</h3>
+                  <p>
+                    Interactive group classes with expert teachers. Free 7-day
+                    trial.
+                  </p>
+                  <p class="price">
+                    <strong>£12.99</strong>
+                    <span>per month</span>
+                  </p>
+                  <button class="button button-small" type="button" data-modal-open>
+                    Course details
+                  </button>
+                </article>
+              </li>
 
-            <li>
-              <article class="card price-card">
-                <img
-                  src="./images/webinar.png"
-                  srcset="
-                    ./images/webinar.png    1x,
-                    ./images/webinar@2x.png 2x
-                  "
-                  alt="Webinar lesson with a teacher"
-                  width="340"
-                />
-                <h3>Personal tuition</h3>
-                <p>
-                  Online one-to-one English tutoring. Enjoy our first session
-                  for only $1.
-                </p>
-                <p class="price">
-                  <strong>£20.99</strong>
-                  <span>per month</span>
-                </p>
-              </article>
-            </li>
-          </ul>
+              <li class="swiper-slide">
+                <article class="card price-card">
+                  <img
+                    src="./images/webinar.png"
+                    srcset="./images/webinar.png 1x, ./images/webinar@2x.png 2x"
+                    alt="Webinar lesson with a teacher"
+                    width="340"
+                  />
+                  <h3>Personal tuition</h3>
+                  <p>
+                    Online one-to-one English tutoring. Enjoy our first session
+                    for only $1.
+                  </p>
+                  <p class="price">
+                    <strong>£20.99</strong>
+                    <span>per month</span>
+                  </p>
+                  <button class="button button-small" type="button" data-modal-open>
+                    Course details
+                  </button>
+                </article>
+              </li>
+            </ul>
+
+            <div class="swiper-pagination"></div>
+
+            <div class="pricing-controls" role="group" aria-label="Pricing slider controls">
+              <button class="swiper-button-prev" type="button"></button>
+              <button class="swiper-button-next" type="button"></button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -354,7 +383,21 @@
               resources.
             </p>
 
-            <form class="contact-form" action="#" method="post">
+            <form
+              class="contact-form"
+              action="#"
+              method="post"
+              data-contact-form
+            >
+              <label for="contact-name">Name</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="contact_name"
+                placeholder="Enter your name"
+                required
+              />
+
               <label for="contact-email">Email</label>
               <input
                 type="email"
@@ -363,12 +406,39 @@
                 placeholder="Enter your email"
                 required
               />
+
               <button type="submit">Subscribe</button>
             </form>
           </div>
         </div>
       </section>
     </main>
+
+    <div class="modal-backdrop" data-modal hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="course-modal-title"
+      >
+        <button class="modal-close" type="button" data-modal-close>
+          <span class="visually-hidden">Close modal window</span>
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <h2 id="course-modal-title">Course details</h2>
+        <p>
+          Choose a course format, leave your contact details and our manager
+          will send a personal learning plan. The modal window is controlled by
+          JavaScript and can be closed with the button, the Escape key or a click
+          outside the window.
+        </p>
+
+        <a class="button button-dark" href="#contacts" data-modal-close>
+          Contact us
+        </a>
+      </div>
+    </div>
 
     <footer class="site-footer">
       <div class="container footer-container">

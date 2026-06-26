@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --font-main: "Poppins", Arial, sans-serif;
   --color-primary: #263238;
   --color-secondary: #8f95a5;
@@ -982,6 +982,180 @@ table {
   }
 }
 
+
+/* Lab 6 JavaScript components */
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.expandable-text {
+  max-height: 105px;
+  overflow: hidden;
+  transition: max-height 300ms ease-in-out;
+}
+
+.expandable-text.is-expanded {
+  max-height: 520px;
+}
+
+.expand-toggle {
+  margin-bottom: 32px;
+}
+
+.pricing-swiper {
+  width: 100%;
+  padding: 4px 4px 64px;
+}
+
+.pricing-swiper .pricing-list {
+  flex-wrap: nowrap;
+  gap: 0;
+}
+
+.pricing-swiper .swiper-slide {
+  display: flex;
+  height: auto;
+}
+
+.pricing-swiper .price-card {
+  width: 100%;
+}
+
+.price-card .button {
+  margin-top: 24px;
+}
+
+.pricing-controls {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.pricing-controls .swiper-button-prev,
+.pricing-controls .swiper-button-next {
+  position: static;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-primary);
+  background-color: var(--color-light);
+  pointer-events: auto;
+  transition:
+    color 300ms ease-in-out,
+    background-color 300ms ease-in-out,
+    border-color 300ms ease-in-out,
+    box-shadow 300ms ease-in-out;
+}
+
+.pricing-controls .swiper-button-prev::after,
+.pricing-controls .swiper-button-next::after {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pricing-controls .swiper-button-prev:hover,
+.pricing-controls .swiper-button-next:hover {
+  color: var(--color-light);
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  box-shadow: 0 12px 24px rgba(38, 50, 56, 0.18);
+}
+
+.pricing-swiper .swiper-pagination {
+  bottom: 20px;
+}
+
+.pricing-swiper .swiper-pagination-bullet-active {
+  background-color: var(--color-accent);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(38, 50, 56, 0.55);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal {
+  position: relative;
+  width: min(100%, 520px);
+  padding: 36px;
+  border-radius: 18px;
+  background-color: var(--color-light);
+  box-shadow: 0 24px 60px rgba(38, 50, 56, 0.28);
+  animation: fade-up 260ms ease-in-out both;
+}
+
+.modal h2 {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.modal p {
+  margin-bottom: 28px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-primary);
+  background-color: var(--color-light);
+  font-size: 2rem;
+  line-height: 1;
+  transition:
+    color 300ms ease-in-out,
+    background-color 300ms ease-in-out,
+    border-color 300ms ease-in-out,
+    transform 300ms ease-in-out;
+}
+
+.modal-close:hover {
+  color: var(--color-light);
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+.modal-close:active {
+  transform: translateY(1px);
+}
+
+.js-page-ready .section {
+  scroll-margin-top: 96px;
+}
+
+.js-modal-ready {
+  border: 1px solid rgba(58, 134, 255, 0.25);
+}
+
+.js-highlight-card {
+  outline: 0 solid transparent;
+}
+
+
 @media (min-width: 1200px) {
   .skills-item-large {
     flex-basis: calc((100% - 48px) / 3);
@@ -1307,4 +1481,63 @@ table {
     scroll-behavior: auto !important;
     transition-duration: 1ms !important;
   }
+}
+
+
+@media (max-width: 767px) {
+  .contact-form input,
+  .contact-form button {
+    width: 100%;
+  }
+
+  .pricing-swiper {
+    padding-bottom: 70px;
+  }
+
+  .modal {
+    padding: 32px 22px;
+  }
+
+  .expandable-text.is-expanded {
+    max-height: 760px;
+  }
+}
+/* Lab 6 Swiper fix */
+.pricing-swiper .pricing-list {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+
+.pricing-swiper .swiper-slide {
+  display: flex;
+  height: auto;
+}
+
+.pricing-swiper .price-card {
+  width: 100%;
+}
+/* Lab 6 Swiper stable layout */
+.pricing-swiper {
+  overflow: hidden;
+}
+
+.pricing-swiper .swiper-wrapper {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+}
+
+.pricing-swiper .swiper-slide {
+  flex: 0 0 auto !important;
+  display: flex;
+  width: 100% !important;
+  height: auto;
+}
+
+.pricing-swiper .price-card {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
 }
